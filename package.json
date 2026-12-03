@@ -1,0 +1,57 @@
+{
+  "name": "@svedum/mcp-vk-ads",
+  "version": "0.1.0",
+  "description": "MCP server for VK Ads (VK Реклама) — ad plans, groups, banners and statistics (Svedum fork).",
+  "mcpName": "io.github.svedum/mcp-vk-ads",
+  "type": "module",
+  "bin": {
+    "mcp-vk-ads": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc && node -e \"const fs=require('fs'); const p='dist/index.js'; fs.writeFileSync(p, '#!/usr/bin/env node\\n'+fs.readFileSync(p,'utf8')); fs.chmodSync(p,0o755)\"",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "smoke": "node --import tsx src/smoke.ts",
+    "test": "node --import tsx --test $(find src -name '*.test.ts')",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vk",
+    "vk-ads",
+    "advertising",
+    "svedum"
+  ],
+  "license": "MIT",
+  "author": "Svedum",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/svedum/mcp-vk-ads.git"
+  },
+  "homepage": "https://github.com/svedum/mcp-vk-ads#readme",
+  "bugs": {
+    "url": "https://github.com/svedum/mcp-vk-ads/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "5.7.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
